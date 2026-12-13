@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laporan Singkat & Rekap Tugas Harian — Kementerian Sosial RI</title>
-  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <title>Laporan Singkat & Rekap Tugas Harian (.PDF) — Kementerian Sosial RI</title>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       --primary: #8b1e24;
@@ -18,6 +18,8 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --success: #15803d;
+      --pdf-red: #b91c1c;
+      --pdf-red-dark: #991b1b;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
@@ -361,8 +363,8 @@
     }
 
     .btn-ai:hover:not(:disabled) { background: var(--primary-dark); }
-    .btn-word { background: #1d4ed8; color: #fff; }
-    .btn-word:hover:not(:disabled) { background: #1e40af; }
+    .btn-pdf { background: var(--pdf-red); color: #fff; }
+    .btn-pdf:hover:not(:disabled) { background: var(--pdf-red-dark); }
     .btn-save { background: var(--success); color: #fff; }
     .btn-save:hover:not(:disabled) { background: #166534; }
     .btn-dark { background: var(--secondary); color: #fff; }
@@ -646,8 +648,8 @@
     <header>
       <div class="header-inner">
         <div>
-          <div class="brand-title">Laporan Singkat Harian &amp; Rekap Mingguan/Bulanan (.DOCX)</div>
-          <div class="brand-sub">Kop Resmi Kementerian Sosial RI &bull; Penyimpanan Cloud Terpisah per Pegawai</div>
+          <div class="brand-title">Laporan Singkat Harian &amp; Rekap Mingguan/Bulanan (.PDF)</div>
+          <div class="brand-sub">Kop Resmi Kementerian Sosial RI &bull; Unduhan Langsung PDF Siap Cetak / TTE</div>
         </div>
         <div class="user-pill-bar">
           <div class="badge" id="activeUserBadge">Pegawai Aktif</div>
@@ -796,8 +798,8 @@
           <button type="button" class="btn btn-save" id="btnSaveCloud" onclick="saveCurrentReportToCloud()">
             &#9729; Simpan ke Riwayat &amp; Drive
           </button>
-          <button type="button" class="btn btn-word" onclick="exportSingleWordDocx()">
-            &#128196; Unduh Word Harian (.docx)
+          <button type="button" class="btn btn-pdf" onclick="exportSinglePdf()">
+            &#128213; Unduh PDF Harian (.pdf)
           </button>
           <button type="button" class="btn btn-dark" onclick="copyReportText()">
             &#128203; Salin Teks
@@ -891,7 +893,7 @@
       <!-- PANEL BAWAH: RIWAYAT CLOUD PER USER & GABUNG REKAP MINGGUAN / BULANAN -->
       <section class="card full-span no-print" id="historySection">
         <div class="section-title">
-          <span>4. Riwayat Laporan Anda (<span id="totalHistoryBadge">0</span>) &amp; Gabung Rekap Mingguan / Bulanan</span>
+          <span>4. Riwayat Laporan Anda (<span id="totalHistoryBadge">0</span>) &amp; Gabung Rekap Mingguan / Bulanan (.PDF)</span>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="btn btn-outline btn-sm" onclick="fetchUserHistory()">&#128260; Muat Ulang</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelectAllHistory(true)">Pilih Semua</button>
@@ -915,7 +917,7 @@
           </div>
 
           <div class="rc-3">
-            <label for="recapType">Jenis Judul Rekap (.docx)</label>
+            <label for="recapType">Jenis Judul Rekap (.pdf)</label>
             <select id="recapType" onchange="updateDefaultRecapLabel()">
               <option value="MINGGUAN">Rekap Laporan Mingguan</option>
               <option value="BULANAN">Rekap Laporan Bulanan</option>
@@ -935,8 +937,8 @@
           </div>
 
           <div class="rc-5" style="display: flex; justify-content: flex-end;">
-            <button type="button" class="btn btn-word" id="btnMergeRecap" style="width: 100%;" onclick="exportMergedRecapDocx()">
-              &#128218; Gabungkan &amp; Unduh Rekap (<span id="selectedCountLabel">0</span> Laporan Terpilih) (.docx)
+            <button type="button" class="btn btn-pdf" id="btnMergeRecap" style="width: 100%;" onclick="exportMergedRecapPdf()">
+              &#128213; Gabungkan &amp; Unduh Rekap (<span id="selectedCountLabel">0</span> Laporan Terpilih) (.pdf)
             </button>
           </div>
         </div>
@@ -973,7 +975,7 @@
     const PREFS_KEY = "kemensos_multiuser_prefs_v1";
     const GAS_URL_OVERRIDE_KEY = "kemensos_gas_url_override_v1";
 
-    let currentSession = null; // { username, password, profile }
+    let currentSession = null;
     let uploadedPhotos = [];
     let allSavedReports = [];
     let selectedReportIds = new Set();
@@ -1327,7 +1329,6 @@
           uploadedPhotos = list.map(p => ({
             dataUrl: "data:image/jpeg;base64," + p.base64,
             base64: p.base64,
-            uint8Array: base64ToUint8Array(p.base64),
             width: p.width || 800,
             height: p.height || 600,
             caption: p.caption || ""
@@ -1377,15 +1378,6 @@
     }
 
     // ==================== HELPER GAMBAR ====================
-    function base64ToUint8Array(base64) {
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      return bytes;
-    }
-
     function setupDragDrop() {
       const dz = document.getElementById("dropzone");
       dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
@@ -1418,7 +1410,7 @@
       let loadedCount = 0;
 
       selectedFiles.forEach((file) => {
-        processImageForDocx(file, 1000, 0.82, (photoObj) => {
+        processImageForPdf(file, 1000, 0.82, (photoObj) => {
           uploadedPhotos.push(photoObj);
           loadedCount++;
           if (loadedCount === selectedFiles.length) {
@@ -1445,7 +1437,7 @@
       renderPhotos();
     }
 
-    function processImageForDocx(file, maxWidth, quality, callback) {
+    function processImageForPdf(file, maxWidth, quality, callback) {
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
@@ -1464,8 +1456,7 @@
 
           const dataUrl = canvas.toDataURL("image/jpeg", quality);
           const base64 = dataUrl.split(",")[1];
-          const uint8Array = base64ToUint8Array(base64);
-          callback({ dataUrl, base64, uint8Array, width: w, height: h, caption: "" });
+          callback({ dataUrl, base64, width: w, height: h, caption: "" });
         };
         img.src = e.target.result;
       };
@@ -1551,7 +1542,6 @@
       btn.innerHTML = "&#9203; Menyusun kata-kata formal...";
 
       try {
-        // 1. Coba gunakan API Key terpusat dari server Apps Script terlebih dahulu
         if (currentSession) {
           const serverAi = await callGasApi({
             action: "generateAi",
@@ -1568,7 +1558,6 @@
           }
         }
 
-        // 2. Jika server belum diset GEMINI_API_KEY, gunakan API Key lokal jika diisi user
         if (localApiKey) {
           const captionInstruction = photoCount > 0
             ? `"captions": [array berisi tepat ${photoCount} string keterangan singkat untuk masing-masing foto yang dilampirkan]`
@@ -1615,7 +1604,6 @@ Aturan ketat:
           return;
         }
 
-        // 3. Fallback templat formal lokal jika keduanya kosong
         applyFallbackSmartText(catatan);
         showToast("Disusun dengan templat formal lokal.");
       } catch (err) {
@@ -1706,219 +1694,241 @@ Aturan ketat:
       }
     }
 
-    // ==================== PEMBANGUN KOP, FOTO, & TANDA TANGAN DOCX ====================
-    function buildKopTableDocx(docxLib, unit) {
-      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = docxLib;
-      const FONT = "Cambria";
-      const kopCellBorder = {
-        top: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        left: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        right: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        bottom: { style: BorderStyle.DOUBLE, size: 12, color: "000000" }
-      };
+    // ==================== PEMBANGUN PDF LANGSUNG (jsPDF A4) ====================
+    const PDF_MARGIN_L = 20;
+    const PDF_MARGIN_R = 20;
+    const PDF_MARGIN_T = 18;
+    const PDF_MARGIN_B = 20;
+    const PDF_CONTENT_W = 210 - PDF_MARGIN_L - PDF_MARGIN_R; // 170 mm
+    const PDF_MAX_Y = 297 - PDF_MARGIN_B; // 277 mm
 
-      return new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        rows: [
-          new TableRow({
-            children: [
-              new TableCell({
-                width: { size: 100, type: WidthType.PERCENTAGE },
-                borders: kopCellBorder,
-                children: [
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 20 },
-                    children: [new TextRun({ text: "KEMENTERIAN SOSIAL REPUBLIK INDONESIA", font: FONT, size: 28, bold: true })]
-                  }),
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 20 },
-                    children: [new TextRun({ text: "SEKRETARIAT JENDERAL", font: FONT, size: 24, bold: true })]
-                  }),
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 40 },
-                    children: [new TextRun({ text: unit.toUpperCase(), font: FONT, size: 24, bold: true })]
-                  }),
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 15 },
-                    children: [new TextRun({ text: "JL. Salemba Raya No. 28 Jakarta Pusat 10430", font: FONT, size: 19 })]
-                  }),
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 15 },
-                    children: [new TextRun({ text: "Telp. (021) 3103591", font: FONT, size: 19 })]
-                  }),
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 110 },
-                    children: [new TextRun({ text: "http://www.kemsos.go.id", font: FONT, size: 19 })]
-                  })
-                ]
-              })
-            ]
-          })
-        ]
-      });
+    function ensurePdfSpace(doc, y, neededHeight) {
+      if (y + neededHeight > PDF_MAX_Y) {
+        doc.addPage();
+        return PDF_MARGIN_T;
+      }
+      return y;
     }
 
-    function buildDynamicPhotoBlocksDocx(docxLib, photos, tglIndo, showDateCap) {
-      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ImageRun } = docxLib;
-      const FONT = "Cambria";
-      const SIZE_SMALL = 20;
-      const boxBorder = {
-        top: { style: BorderStyle.SINGLE, size: 4, color: "9CA3AF" },
-        bottom: { style: BorderStyle.SINGLE, size: 4, color: "9CA3AF" },
-        left: { style: BorderStyle.SINGLE, size: 4, color: "9CA3AF" },
-        right: { style: BorderStyle.SINGLE, size: 4, color: "9CA3AF" }
-      };
+    function drawKopSuratPdf(doc, unit, startY) {
+      let y = startY;
+      doc.setTextColor(0, 0, 0);
 
-      const makePhotoCell = (photo, idx, widthPct, maxImgW) => {
-        const ratio = (photo.height || 600) / (photo.width || 800);
-        const drawW = maxImgW;
-        const drawH = Math.round(drawW * ratio);
-        const dateSuffix = showDateCap ? ` (${tglIndo})` : "";
-        const bytes = photo.uint8Array || base64ToUint8Array(photo.base64);
+      doc.setFont("times", "bold");
+      doc.setFontSize(13.5);
+      doc.text("KEMENTERIAN SOSIAL REPUBLIK INDONESIA", 105, y, { align: "center" });
+      y += 5.5;
 
-        return new TableCell({
-          width: { size: widthPct, type: WidthType.PERCENTAGE },
-          borders: boxBorder,
-          children: [
-            new Paragraph({
-              alignment: AlignmentType.CENTER,
-              spacing: { before: 80, after: 60 },
-              children: [new ImageRun({ data: bytes, transformation: { width: drawW, height: drawH } })]
-            }),
-            new Paragraph({
-              alignment: AlignmentType.CENTER,
-              spacing: { after: 80 },
-              children: [new TextRun({
-                text: `Gambar ${idx + 1}. ${photo.caption || "Dokumentasi kegiatan"}${dateSuffix}`,
-                font: FONT,
-                size: SIZE_SMALL,
-                italics: true
-              })]
-            })
-          ]
-        });
-      };
+      doc.setFontSize(12);
+      doc.text("SEKRETARIAT JENDERAL", 105, y, { align: "center" });
+      y += 5.2;
 
+      doc.setFontSize(11.5);
+      const unitLines = doc.splitTextToSize(unit.toUpperCase(), PDF_CONTENT_W);
+      doc.text(unitLines, 105, y, { align: "center" });
+      y += unitLines.length * 5;
+
+      doc.setFont("times", "normal");
+      doc.setFontSize(9);
+      doc.text("JL. Salemba Raya No. 28 Jakarta Pusat 10430", 105, y, { align: "center" });
+      y += 4;
+      doc.text("Telp. (021) 3103591", 105, y, { align: "center" });
+      y += 4;
+      doc.text("http://www.kemsos.go.id", 105, y, { align: "center" });
+      y += 3.5;
+
+      // Garis ganda kop surat resmi
+      doc.setDrawColor(0, 0, 0);
+      doc.setLineWidth(0.8);
+      doc.line(PDF_MARGIN_L, y, 210 - PDF_MARGIN_R, y);
+      doc.setLineWidth(0.25);
+      doc.line(PDF_MARGIN_L, y + 1.2, 210 - PDF_MARGIN_R, y + 1.2);
+
+      return y + 8.5;
+    }
+
+    function drawUnderlinedCenteredTitlePdf(doc, text, y, fontSize = 11.5) {
+      doc.setFont("times", "bold");
+      doc.setFontSize(fontSize);
+      doc.text(text, 105, y, { align: "center" });
+      const textW = doc.getTextWidth(text);
+      const startX = 105 - textW / 2;
+      doc.setLineWidth(0.35);
+      doc.line(startX, y + 1, startX + textW, y + 1);
+      return y + 7.5;
+    }
+
+    function drawMetaTablePdf(doc, rows, startY) {
+      let y = startY;
+      const labelX = PDF_MARGIN_L;
+      const colonX = PDF_MARGIN_L + 43;
+      const valX = PDF_MARGIN_L + 46;
+      const valMaxW = PDF_CONTENT_W - 46;
+
+      doc.setFontSize(11);
+      rows.forEach(([label, value, isBoldVal]) => {
+        const valLines = doc.splitTextToSize(String(value || "-"), valMaxW);
+        const rowH = Math.max(1, valLines.length) * 5.2 + 1.2;
+        y = ensurePdfSpace(doc, y, rowH);
+
+        doc.setFont("times", "bold");
+        doc.text(label, labelX, y);
+        doc.text(":", colonX, y);
+
+        doc.setFont("times", isBoldVal ? "bold" : "normal");
+        doc.text(valLines, valX, y);
+        y += rowH;
+      });
+      return y + 3;
+    }
+
+    function drawPhotoGridPdf(doc, photos, tglIndo, showDateCap, startY) {
+      let y = startY;
       const count = photos.length;
-      if (count === 0) return [];
-      if (count === 1) {
-        return [new Table({
-          width: { size: 100, type: WidthType.PERCENTAGE },
-          rows: [new TableRow({ children: [makePhotoCell(photos[0], 0, 100, 420)] })]
-        })];
-      }
-      if (count === 2) {
-        return [new Table({
-          width: { size: 100, type: WidthType.PERCENTAGE },
-          rows: [new TableRow({
-            children: [
-              makePhotoCell(photos[0], 0, 50, 245),
-              makePhotoCell(photos[1], 1, 50, 245)
-            ]
-          })]
-        })];
-      }
-      if (count === 3) {
-        return [
-          new Table({
-            width: { size: 100, type: WidthType.PERCENTAGE },
-            rows: [new TableRow({
-              children: [
-                makePhotoCell(photos[0], 0, 50, 245),
-                makePhotoCell(photos[1], 1, 50, 245)
-              ]
-            })]
-          }),
-          new Paragraph({ spacing: { before: 80 }, children: [] }),
-          new Table({
-            width: { size: 52, type: WidthType.PERCENTAGE },
-            alignment: AlignmentType.CENTER,
-            rows: [new TableRow({ children: [makePhotoCell(photos[2], 2, 100, 245)] })]
-          })
-        ];
-      }
-      return [new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        rows: [
-          new TableRow({
-            children: [
-              makePhotoCell(photos[0], 0, 50, 245),
-              makePhotoCell(photos[1], 1, 50, 245)
-            ]
-          }),
-          new TableRow({
-            children: [
-              makePhotoCell(photos[2], 2, 50, 245),
-              makePhotoCell(photos[3], 3, 50, 245)
-            ]
-          })
-        ]
-      })];
-    }
+      if (count === 0) return y;
 
-    function buildSignatureTableDocx(docxLib, params) {
-      const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle } = docxLib;
-      const FONT = "Cambria";
-      const SIZE_BODY = 24;
-      const noBorder = {
-        top: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        left: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        right: { style: BorderStyle.NONE, size: 0, color: "auto" }
+      const drawPhotoCard = (photo, idx, boxX, boxW, maxImgH) => {
+        const pad = 3;
+        const innerW = boxW - pad * 2;
+        const ratio = (photo.height || 600) / (photo.width || 800);
+        let drawW = innerW;
+        let drawH = drawW * ratio;
+        if (drawH > maxImgH) {
+          drawH = maxImgH;
+          drawW = drawH / ratio;
+        }
+
+        const dateSuffix = showDateCap ? ` (${tglIndo})` : "";
+        const capText = `Gambar ${idx + 1}. ${photo.caption || "Dokumentasi kegiatan"}${dateSuffix}`;
+        doc.setFont("times", "italic");
+        doc.setFontSize(9.5);
+        const capLines = doc.splitTextToSize(capText, innerW);
+        const capH = capLines.length * 4.2;
+        const totalBoxH = pad + drawH + 3 + capH + pad;
+
+        return { drawW, drawH, capLines, capH, totalBoxH, pad };
       };
 
-      const signCells = [];
-      if (params.showMengetahui) {
-        signCells.push(new TableCell({
-          width: { size: 52, type: WidthType.PERCENTAGE },
-          borders: noBorder,
-          children: [
-            new Paragraph({ children: [new TextRun({ text: "Mengetahui,", font: FONT, size: SIZE_BODY })] }),
-            new Paragraph({ spacing: { after: 840 }, children: [new TextRun({ text: params.jabatanAtasan, font: FONT, size: SIZE_BODY })] }),
-            new Paragraph({ children: [new TextRun({ text: params.namaAtasan, font: FONT, size: SIZE_BODY, bold: true })] })
-          ]
-        }));
-      } else {
-        signCells.push(new TableCell({
-          width: { size: 52, type: WidthType.PERCENTAGE },
-          borders: noBorder,
-          children: [new Paragraph({})]
-        }));
+      if (count === 1) {
+        const boxW = 132;
+        const boxX = PDF_MARGIN_L + (PDF_CONTENT_W - boxW) / 2;
+        const m = drawPhotoCard(photos[0], 0, boxX, boxW, 92);
+        y = ensurePdfSpace(doc, y, m.totalBoxH + 4);
+
+        doc.setDrawColor(156, 163, 175);
+        doc.setLineWidth(0.25);
+        doc.rect(boxX, y, boxW, m.totalBoxH);
+
+        const imgData = photos[0].dataUrl || ("data:image/jpeg;base64," + photos[0].base64);
+        const imgX = boxX + (boxW - m.drawW) / 2;
+        doc.addImage(imgData, "JPEG", imgX, y + m.pad, m.drawW, m.drawH);
+
+        doc.setFont("times", "italic");
+        doc.setFontSize(9.5);
+        doc.text(m.capLines, boxX + boxW / 2, y + m.pad + m.drawH + 4.5, { align: "center" });
+
+        return y + m.totalBoxH + 4;
       }
 
-      signCells.push(new TableCell({
-        width: { size: 48, type: WidthType.PERCENTAGE },
-        borders: noBorder,
-        children: [
-          new Paragraph({ children: [new TextRun({ text: params.tglOnly, font: FONT, size: SIZE_BODY })] }),
-          new Paragraph({ spacing: { after: 840 }, children: [new TextRun({ text: "Pelaksana Tugas,", font: FONT, size: SIZE_BODY })] }),
-          new Paragraph({ children: [new TextRun({ text: params.nama, font: FONT, size: SIZE_BODY, bold: true })] }),
-          new Paragraph({ children: [new TextRun({ text: `NI PPPK. ${params.nip}`, font: FONT, size: SIZE_BODY })] })
-        ]
-      }));
+      // 2, 3, atau 4 foto dalam grid 2 kolom
+      const gap = 6;
+      const colW = (PDF_CONTENT_W - gap) / 2; // 82 mm
+      const maxImgH = 56;
 
-      return new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        rows: [new TableRow({ children: signCells })]
-      });
+      for (let i = 0; i < count; i += 2) {
+        const isSingleLast = (i + 1 === count);
+        if (isSingleLast) {
+          // Foto ke-3 diposisikan di tengah
+          const boxX = PDF_MARGIN_L + (PDF_CONTENT_W - colW) / 2;
+          const m = drawPhotoCard(photos[i], i, boxX, colW, maxImgH);
+          y = ensurePdfSpace(doc, y, m.totalBoxH + 4);
+
+          doc.setDrawColor(156, 163, 175);
+          doc.setLineWidth(0.25);
+          doc.rect(boxX, y, colW, m.totalBoxH);
+
+          const imgData = photos[i].dataUrl || ("data:image/jpeg;base64," + photos[i].base64);
+          const imgX = boxX + (colW - m.drawW) / 2;
+          doc.addImage(imgData, "JPEG", imgX, y + m.pad, m.drawW, m.drawH);
+
+          doc.setFont("times", "italic");
+          doc.setFontSize(9.5);
+          doc.text(m.capLines, boxX + colW / 2, y + m.pad + m.drawH + 4.2, { align: "center" });
+
+          y += m.totalBoxH + 4;
+        } else {
+          const m1 = drawPhotoCard(photos[i], i, PDF_MARGIN_L, colW, maxImgH);
+          const m2 = drawPhotoCard(photos[i + 1], i + 1, PDF_MARGIN_L + colW + gap, colW, maxImgH);
+          const rowBoxH = Math.max(m1.totalBoxH, m2.totalBoxH);
+
+          y = ensurePdfSpace(doc, y, rowBoxH + 4);
+
+          [
+            { photo: photos[i], idx: i, m: m1, bx: PDF_MARGIN_L },
+            { photo: photos[i + 1], idx: i + 1, m: m2, bx: PDF_MARGIN_L + colW + gap }
+          ].forEach((item) => {
+            doc.setDrawColor(156, 163, 175);
+            doc.setLineWidth(0.25);
+            doc.rect(item.bx, y, colW, rowBoxH);
+
+            const imgData = item.photo.dataUrl || ("data:image/jpeg;base64," + item.photo.base64);
+            const imgX = item.bx + (colW - item.m.drawW) / 2;
+            doc.addImage(imgData, "JPEG", imgX, y + item.m.pad, item.m.drawW, item.m.drawH);
+
+            doc.setFont("times", "italic");
+            doc.setFontSize(9.5);
+            doc.text(item.m.capLines, item.bx + colW / 2, y + item.m.pad + item.m.drawH + 4.2, { align: "center" });
+          });
+
+          y += rowBoxH + 4;
+        }
+      }
+
+      return y;
     }
 
-    // ==================== EXPORT 1: LAPORAN HARIAN TUNGGAL (.DOCX) ====================
-    async function exportSingleWordDocx() {
-      if (!window.docx) {
-        alert("Library pembuat Word (.docx) belum selesai dimuat.");
+    function drawSignatureBlockPdf(doc, params, startY) {
+      let y = ensurePdfSpace(doc, startY + 4, 44);
+      const leftX = PDF_MARGIN_L;
+      const rightX = PDF_MARGIN_L + 96;
+      const colW = 74;
+
+      doc.setFontSize(11);
+      doc.setTextColor(0, 0, 0);
+
+      let leftEndY = y;
+      if (params.showMengetahui) {
+        doc.setFont("times", "normal");
+        doc.text("Mengetahui,", leftX, y);
+        const jabLines = doc.splitTextToSize(params.jabatanAtasan || "-", colW);
+        doc.text(jabLines, leftX, y + 5.2);
+        const signYLeft = y + 5.2 + jabLines.length * 5.2 + 18;
+        doc.setFont("times", "bold");
+        doc.text(params.namaAtasan || "-", leftX, signYLeft);
+        leftEndY = signYLeft;
+      }
+
+      doc.setFont("times", "normal");
+      doc.text(params.tglOnly || "-", rightX, y);
+      doc.text("Pelaksana Tugas,", rightX, y + 5.2);
+      const signYRight = y + 5.2 + 5.2 + 18;
+      doc.setFont("times", "bold");
+      doc.text(params.nama || "-", rightX, signYRight);
+      doc.setFont("times", "normal");
+      doc.text(`NI PPPK. ${params.nip || "-"}`, rightX, signYRight + 5.2);
+
+      return Math.max(leftEndY, signYRight + 5.2);
+    }
+
+    // ==================== EXPORT 1: LAPORAN HARIAN TUNGGAL (.PDF) ====================
+    function exportSinglePdf() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Library pembuat PDF belum selesai dimuat. Muat ulang halaman.");
         return;
       }
 
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = window.docx;
-      const FONT = "Cambria";
-      const SIZE_BODY = 24;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
       const nama = document.getElementById("namaPegawai").value.trim() || "-";
       const nip = document.getElementById("nipPegawai").value.trim() || "-";
@@ -1939,89 +1949,76 @@ Aturan ketat:
       const tglIndo = formatIndoDate(tglRaw);
       const tglOnly = formatIndoDateOnly(tglRaw);
 
-      const noBorder = {
-        top: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        left: { style: BorderStyle.NONE, size: 0, color: "auto" },
-        right: { style: BorderStyle.NONE, size: 0, color: "auto" }
-      };
+      let y = PDF_MARGIN_T;
+      y = drawKopSuratPdf(doc, unit, y);
+      y = drawUnderlinedCenteredTitlePdf(doc, "LAPORAN SINGKAT PELAKSANAAN TUGAS HARIAN", y, 11.5);
+      y += 1.5;
 
-      const makeMetaRow = (label, value, isBoldVal = false) => new TableRow({
-        children: [
-          new TableCell({
-            width: { size: 28, type: WidthType.PERCENTAGE },
-            borders: noBorder,
-            children: [new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: label, font: FONT, size: SIZE_BODY, bold: true })] })]
-          }),
-          new TableCell({
-            width: { size: 3, type: WidthType.PERCENTAGE },
-            borders: noBorder,
-            children: [new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: ":", font: FONT, size: SIZE_BODY })] })]
-          }),
-          new TableCell({
-            width: { size: 69, type: WidthType.PERCENTAGE },
-            borders: noBorder,
-            children: [new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: value, font: FONT, size: SIZE_BODY, bold: isBoldVal })] })]
-          })
-        ]
+      y = drawMetaTablePdf(doc, [
+        ["Nama Pegawai", nama, false],
+        ["NI PPPK / NIP", nip, false],
+        ["Jabatan", jabatan, false],
+        ["Unit Kerja", unit, false],
+        ["Hari / Tanggal", tglIndo, false],
+        ["Kegiatan", judul, true]
+      ], y);
+
+      // Section A
+      y = ensurePdfSpace(doc, y, 16);
+      doc.setFont("times", "bold");
+      doc.setFontSize(11);
+      doc.text("A. Uraian Pelaksanaan Kegiatan", PDF_MARGIN_L, y);
+      y += 6.2;
+
+      const textX = PDF_MARGIN_L + 7;
+      const textMaxW = PDF_CONTENT_W - 7; // 163 mm
+
+      poinList.forEach((teks, idx) => {
+        doc.setFont("times", "normal");
+        doc.setFontSize(11);
+        const lines = doc.splitTextToSize(teks, textMaxW);
+        const blockH = lines.length * 5.2 + 2.2;
+        y = ensurePdfSpace(doc, y, blockH);
+
+        doc.text(`${idx + 1}.`, PDF_MARGIN_L + 1.5, y);
+        doc.text(teks, textX, y, { align: "justify", maxWidth: textMaxW });
+        y += blockH;
       });
 
-      const photoBlocks = uploadedPhotos.length > 0
-        ? buildDynamicPhotoBlocksDocx(window.docx, uploadedPhotos, tglIndo, showDateCap)
-        : [new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: "(Tidak ada lampiran foto dokumentasi)", font: FONT, size: SIZE_BODY, italics: true })] })];
+      y += 2.5;
 
-      const docChildren = [
-        buildKopTableDocx(window.docx, unit),
-        new Paragraph({
-          alignment: AlignmentType.CENTER,
-          spacing: { before: 220, after: 240 },
-          children: [new TextRun({ text: "LAPORAN SINGKAT PELAKSANAAN TUGAS HARIAN", font: FONT, size: 24, bold: true, underline: {} })]
-        }),
-        new Table({
-          width: { size: 100, type: WidthType.PERCENTAGE },
-          rows: [
-            makeMetaRow("Nama Pegawai", nama),
-            makeMetaRow("NI PPPK / NIP", nip),
-            makeMetaRow("Jabatan", jabatan),
-            makeMetaRow("Unit Kerja", unit),
-            makeMetaRow("Hari / Tanggal", tglIndo),
-            makeMetaRow("Kegiatan", judul, true)
-          ]
-        }),
-        new Paragraph({
-          spacing: { before: 220, after: 100 },
-          children: [new TextRun({ text: "A. Uraian Pelaksanaan Kegiatan", font: FONT, size: SIZE_BODY, bold: true })]
-        }),
-        ...poinList.map((teks, idx) => new Paragraph({
-          alignment: AlignmentType.JUSTIFIED,
-          indent: { left: 360, hanging: 260 },
-          spacing: { after: 100, line: 276 },
-          children: [new TextRun({ text: `${idx + 1}. ${teks}`, font: FONT, size: SIZE_BODY })]
-        })),
-        new Paragraph({
-          spacing: { before: 200, after: 120 },
-          children: [new TextRun({ text: "B. Dokumentasi Kegiatan", font: FONT, size: SIZE_BODY, bold: true })]
-        }),
-        ...photoBlocks,
-        new Paragraph({ spacing: { before: 320 }, children: [] }),
-        buildSignatureTableDocx(window.docx, { showMengetahui, jabatanAtasan, namaAtasan, tglOnly, nama, nip })
-      ];
+      // Section B
+      y = ensurePdfSpace(doc, y, 58);
+      doc.setFont("times", "bold");
+      doc.setFontSize(11);
+      doc.text("B. Dokumentasi Kegiatan", PDF_MARGIN_L, y);
+      y += 5;
 
-      const doc = new Document({
-        sections: [{
-          properties: { page: { margin: { top: 1080, right: 1134, bottom: 1080, left: 1134 } } },
-          children: docChildren
-        }]
-      });
+      if (uploadedPhotos.length > 0) {
+        y = drawPhotoGridPdf(doc, uploadedPhotos, tglIndo, showDateCap, y);
+      } else {
+        doc.setFont("times", "italic");
+        doc.setFontSize(10.5);
+        doc.text("(Tidak ada lampiran foto dokumentasi)", PDF_MARGIN_L, y + 2);
+        y += 9;
+      }
 
-      const blob = await Packer.toBlob(doc);
-      downloadBlobFile(blob, `Laporan_Singkat_Harian_${tglRaw || "Kemensos"}.docx`);
-      showToast("File Word harian (.docx) berhasil diunduh!");
+      drawSignatureBlockPdf(doc, {
+        showMengetahui,
+        jabatanAtasan,
+        namaAtasan,
+        tglOnly,
+        nama,
+        nip
+      }, y + 4);
+
+      doc.save(`Laporan_Singkat_Harian_${tglRaw || "Kemensos"}.pdf`);
+      showToast("File PDF harian (.pdf) berhasil diunduh!");
     }
 
-    // ==================== EXPORT 2: GABUNG REKAP MINGGUAN / BULANAN (.DOCX) ====================
-    async function exportMergedRecapDocx() {
-      if (!window.docx || !currentSession) return;
+    // ==================== EXPORT 2: GABUNG REKAP MINGGUAN / BULANAN (.PDF) ====================
+    async function exportMergedRecapPdf() {
+      if (!window.jspdf || !window.jspdf.jsPDF || !currentSession) return;
 
       const filtered = getFilteredReports();
       const chosenReports = filtered
@@ -2035,7 +2032,7 @@ Aturan ketat:
 
       const btn = document.getElementById("btnMergeRecap");
       btn.disabled = true;
-      btn.textContent = "Mengambil foto dari Drive & menyusun .docx...";
+      btn.textContent = "Mengambil foto dari Drive & menyusun .pdf...";
 
       try {
         const includePhotos = document.getElementById("chkIncludePhotosInRecap").checked;
@@ -2059,9 +2056,8 @@ Aturan ketat:
           }
         }
 
-        const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle } = window.docx;
-        const FONT = "Cambria";
-        const SIZE_BODY = 24;
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
         const nama = document.getElementById("namaPegawai").value.trim() || "-";
         const nip = document.getElementById("nipPegawai").value.trim() || "-";
@@ -2078,141 +2074,97 @@ Aturan ketat:
         const lastReportDate = chosenReports[chosenReports.length - 1].tanggal;
         const tglOnly = formatIndoDateOnly(lastReportDate);
 
-        const noBorder = {
-          top: { style: BorderStyle.NONE, size: 0, color: "auto" },
-          bottom: { style: BorderStyle.NONE, size: 0, color: "auto" },
-          left: { style: BorderStyle.NONE, size: 0, color: "auto" },
-          right: { style: BorderStyle.NONE, size: 0, color: "auto" }
-        };
+        let y = PDF_MARGIN_T;
+        y = drawKopSuratPdf(doc, unit, y);
+        y = drawUnderlinedCenteredTitlePdf(doc, `REKAPITULASI LAPORAN PELAKSANAAN TUGAS ${recapType}`, y, 11.5);
 
-        const makeMetaRow = (label, value, isBoldVal = false) => new TableRow({
-          children: [
-            new TableCell({
-              width: { size: 28, type: WidthType.PERCENTAGE },
-              borders: noBorder,
-              children: [new Paragraph({ spacing: { after: 50 }, children: [new TextRun({ text: label, font: FONT, size: SIZE_BODY, bold: true })] })]
-            }),
-            new TableCell({
-              width: { size: 3, type: WidthType.PERCENTAGE },
-              borders: noBorder,
-              children: [new Paragraph({ spacing: { after: 50 }, children: [new TextRun({ text: ":", font: FONT, size: SIZE_BODY })] })]
-            }),
-            new TableCell({
-              width: { size: 69, type: WidthType.PERCENTAGE },
-              borders: noBorder,
-              children: [new Paragraph({ spacing: { after: 50 }, children: [new TextRun({ text: value, font: FONT, size: SIZE_BODY, bold: isBoldVal })] })]
-            })
-          ]
-        });
+        doc.setFont("times", "bold");
+        doc.setFontSize(10.5);
+        doc.text(recapPeriod.toUpperCase(), 105, y - 1.5, { align: "center" });
+        y += 6;
 
-        const docChildren = [
-          buildKopTableDocx(window.docx, unit),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            spacing: { before: 220, after: 40 },
-            children: [new TextRun({
-              text: `REKAPITULASI LAPORAN PELAKSANAAN TUGAS ${recapType}`,
-              font: FONT,
-              size: 24,
-              bold: true,
-              underline: {}
-            })]
-          }),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            spacing: { after: 220 },
-            children: [new TextRun({ text: recapPeriod.toUpperCase(), font: FONT, size: 22, bold: true })]
-          }),
-          new Table({
-            width: { size: 100, type: WidthType.PERCENTAGE },
-            rows: [
-              makeMetaRow("Nama Pegawai", nama),
-              makeMetaRow("NI PPPK / NIP", nip),
-              makeMetaRow("Jabatan", jabatan),
-              makeMetaRow("Unit Kerja", unit),
-              makeMetaRow("Periode Rekap", recapPeriod, true),
-              makeMetaRow("Jumlah Laporan", `${chosenReports.length} Hari Kegiatan`)
-            ]
-          }),
-          new Paragraph({
-            spacing: { before: 220, after: 120 },
-            border: { bottom: { color: "000000", space: 4, style: BorderStyle.SINGLE, size: 6 } },
-            children: [new TextRun({ text: "RINCIAN PELAKSANAAN TUGAS HARIAN", font: FONT, size: SIZE_BODY, bold: true })]
-          })
-        ];
+        y = drawMetaTablePdf(doc, [
+          ["Nama Pegawai", nama, false],
+          ["NI PPPK / NIP", nip, false],
+          ["Jabatan", jabatan, false],
+          ["Unit Kerja", unit, false],
+          ["Periode Rekap", recapPeriod, true],
+          ["Jumlah Laporan", `${chosenReports.length} Hari Kegiatan`, false]
+        ], y);
+
+        y = ensurePdfSpace(doc, y, 14);
+        doc.setFont("times", "bold");
+        doc.setFontSize(11);
+        doc.text("RINCIAN PELAKSANAAN TUGAS HARIAN", PDF_MARGIN_L, y);
+        doc.setLineWidth(0.35);
+        doc.line(PDF_MARGIN_L, y + 1.5, 210 - PDF_MARGIN_R, y + 1.5);
+        y += 7.5;
 
         chosenReports.forEach((rep, index) => {
           const tglIndo = formatIndoDate(rep.tanggal);
           const poinArr = [rep.poin1, rep.poin2, rep.poin3].filter(Boolean);
 
-          docChildren.push(
-            new Paragraph({
-              spacing: { before: index === 0 ? 120 : 240, after: 60 },
-              keepNext: true,
-              children: [new TextRun({ text: `${index + 1}. ${tglIndo}`, font: FONT, size: SIZE_BODY, bold: true })]
-            }),
-            new Paragraph({
-              indent: { left: 260 },
-              spacing: { after: 80 },
-              keepNext: true,
-              children: [new TextRun({ text: rep.judul, font: FONT, size: SIZE_BODY, bold: true })]
-            }),
-            ...poinArr.map((teks, pIdx) => new Paragraph({
-              alignment: AlignmentType.JUSTIFIED,
-              indent: { left: 520, hanging: 260 },
-              spacing: { after: 70, line: 276 },
-              children: [new TextRun({ text: `${pIdx + 1}. ${teks}`, font: FONT, size: SIZE_BODY })]
-            }))
-          );
+          doc.setFont("times", "bold");
+          doc.setFontSize(11);
+          const titleLines = doc.splitTextToSize(rep.judul || "-", PDF_CONTENT_W - 6);
+          const headerBlockH = 5.5 + titleLines.length * 5.2 + 3;
+          y = ensurePdfSpace(doc, y, headerBlockH + 10);
+
+          doc.text(`${index + 1}. ${tglIndo}`, PDF_MARGIN_L, y);
+          y += 5.4;
+
+          doc.text(titleLines, PDF_MARGIN_L + 6, y);
+          y += titleLines.length * 5.2 + 1.8;
+
+          const pNumX = PDF_MARGIN_L + 6;
+          const pTextX = PDF_MARGIN_L + 12;
+          const pMaxW = PDF_CONTENT_W - 12;
+
+          poinArr.forEach((teks, pIdx) => {
+            doc.setFont("times", "normal");
+            doc.setFontSize(11);
+            const pLines = doc.splitTextToSize(teks, pMaxW);
+            const pH = pLines.length * 5.2 + 1.8;
+            y = ensurePdfSpace(doc, y, pH);
+
+            doc.text(`${pIdx + 1}.`, pNumX, y);
+            doc.text(teks, pTextX, y, { align: "justify", maxWidth: pMaxW });
+            y += pH;
+          });
 
           const resolvedPhotos = photosMap[rep.id] || [];
           if (includePhotos && resolvedPhotos.length > 0) {
-            docChildren.push(
-              new Paragraph({
-                indent: { left: 260 },
-                spacing: { before: 60, after: 80 },
-                keepNext: true,
-                children: [new TextRun({ text: "Dokumentasi Kegiatan:", font: FONT, size: 22, bold: true, italics: true })]
-              }),
-              ...buildDynamicPhotoBlocksDocx(window.docx, resolvedPhotos, tglIndo, showDateCap)
-            );
+            y = ensurePdfSpace(doc, y, 56);
+            doc.setFont("times", "bolditalic");
+            doc.setFontSize(10.5);
+            doc.text("Dokumentasi Kegiatan:", PDF_MARGIN_L + 6, y + 1);
+            y += 4.5;
+
+            y = drawPhotoGridPdf(doc, resolvedPhotos, tglIndo, showDateCap, y);
           }
+
+          y += 3.5;
         });
 
-        docChildren.push(
-          new Paragraph({ spacing: { before: 360 }, children: [] }),
-          buildSignatureTableDocx(window.docx, { showMengetahui, jabatanAtasan, namaAtasan, tglOnly, nama, nip })
-        );
+        drawSignatureBlockPdf(doc, {
+          showMengetahui,
+          jabatanAtasan,
+          namaAtasan,
+          tglOnly,
+          nama,
+          nip
+        }, y + 4);
 
-        const doc = new Document({
-          sections: [{
-            properties: { page: { margin: { top: 1080, right: 1134, bottom: 1080, left: 1134 } } },
-            children: docChildren
-          }]
-        });
-
-        const blob = await Packer.toBlob(doc);
         const safePeriod = recapPeriod.replace(/[^a-zA-Z0-9_-]+/g, "_");
-        downloadBlobFile(blob, `Rekap_Laporan_${recapType}_${safePeriod}.docx`);
-        showToast(`Rekap ${chosenReports.length} laporan berhasil diunduh (.docx)!`);
+        doc.save(`Rekap_Laporan_${recapType}_${safePeriod}.pdf`);
+        showToast(`Rekap ${chosenReports.length} laporan berhasil diunduh (.pdf)!`);
       } catch (err) {
-        alert("Gagal menyusun dokumen rekap: " + err.message);
+        alert("Gagal menyusun dokumen rekap PDF: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `&#128218; Gabungkan &amp; Unduh Rekap (<span id="selectedCountLabel">0</span> Laporan Terpilih) (.docx)`;
+        btn.innerHTML = `&#128213; Gabungkan &amp; Unduh Rekap (<span id="selectedCountLabel">0</span> Laporan Terpilih) (.pdf)`;
         renderHistoryTable();
       }
-    }
-
-    function downloadBlobFile(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
     }
 
     function copyReportText() {
