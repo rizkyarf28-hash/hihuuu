@@ -205,6 +205,48 @@
       box-shadow: 0 0 0 3px rgba(139, 30, 36, 0.12);
     }
 
+    /* PERINGATAN TANGGAL MERAH & AKHIR PEKAN */
+    .date-warning-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-warning-box.weekend {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .date-warning-box.holiday {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .btn-fix-date {
+      background: #ffffff;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-fix-date:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -260,23 +302,34 @@
 
     .thumb-card img {
       width: 100%;
-      height: 115px;
+      height: 120px;
       object-fit: cover;
       display: block;
+      background: #f1f5f9;
     }
 
-    .thumb-remove {
+    .thumb-actions {
       position: absolute;
       top: 6px;
       right: 6px;
-      background: rgba(15, 23, 42, 0.82);
+      display: flex;
+      gap: 4px;
+    }
+
+    .thumb-btn {
+      background: rgba(15, 23, 42, 0.84);
       color: #fff;
       border: none;
       border-radius: 6px;
       padding: 3px 8px;
       font-size: 0.72rem;
+      font-weight: 600;
       cursor: pointer;
     }
+
+    .thumb-btn:hover { background: #0f172a; }
+    .thumb-btn.crop-btn { background: rgba(139, 30, 36, 0.92); }
+    .thumb-btn.crop-btn:hover { background: var(--primary-dark); }
 
     .thumb-caption-input {
       border: none !important;
@@ -314,7 +367,7 @@
     .switch-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       padding: 10px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -391,6 +444,97 @@
       padding: 10px 12px;
       margin-bottom: 14px;
       font-size: 0.8rem;
+    }
+
+    /* MODAL CROP FOTO DI BROWSER */
+    .crop-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+    }
+
+    .crop-modal-backdrop.open {
+      display: flex;
+    }
+
+    .crop-modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 760px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .crop-modal-header {
+      padding: 14px 18px;
+      background: var(--secondary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crop-modal-header h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .crop-tools-bar {
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .crop-preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .crop-stage {
+      background: #0f172a;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 60vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #cropCanvas {
+      max-width: 100%;
+      max-height: 55vh;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 4px;
+    }
+
+    .crop-modal-footer {
+      padding: 12px 18px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     /* PRATINJAU KERTAS LAPORAN RESMI (CAMBRIA) */
@@ -473,8 +617,9 @@
     .doc-photo-box img {
       width: 100%;
       max-height: 225px;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      background: #f8fafc;
     }
 
     .photo-grid-doc.count-1 .doc-photo-box img {
@@ -572,6 +717,18 @@
       white-space: nowrap;
     }
 
+    .badge-date-alert {
+      display: inline-block;
+      margin-top: 3px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
     .empty-history {
       text-align: center;
       padding: 28px 16px;
@@ -593,13 +750,13 @@
       transform: translateY(10px);
       pointer-events: none;
       transition: all 0.2s;
-      z-index: 999;
+      z-index: 1300;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
       body { background: #fff; padding: 0; }
-      header, .no-print, #loginScreen { display: none !important; }
+      header, .no-print, #loginScreen, .crop-modal-backdrop { display: none !important; }
       .container { display: block; max-width: 100%; margin: 0; padding: 0; }
       .report-paper { border: none; box-shadow: none; padding: 0; }
     }
@@ -649,7 +806,7 @@
       <div class="header-inner">
         <div>
           <div class="brand-title">Laporan Singkat Harian &amp; Rekap Mingguan/Bulanan (.PDF)</div>
-          <div class="brand-sub">Kop Resmi Kementerian Sosial RI &bull; Unduhan Langsung PDF Siap Cetak / TTE</div>
+          <div class="brand-sub">Kop Resmi Kementerian Sosial RI &bull; Pemangkas Foto, Validasi Hari Kerja &amp; PDF Siap TTE</div>
         </div>
         <div class="user-pill-bar">
           <div class="badge" id="activeUserBadge">Pegawai Aktif</div>
@@ -663,14 +820,14 @@
       <div class="no-print">
         <section class="card">
           <div class="section-title">
-            <span>1. Unggah Foto Dokumentasi (1–4 Foto)</span>
+            <span>1. Unggah &amp; Potong Foto Dokumentasi (1–4 Foto)</span>
             <span class="hint" id="photoCountLabel">0 Foto Terpasang</span>
           </div>
 
           <div class="dropzone" id="dropzone" onclick="document.getElementById('photoReplaceInput').click()">
             <div class="dropzone-icon">&#128247;</div>
             <div class="dropzone-title">Klik untuk Pilih 1–4 Foto Kegiatan</div>
-            <div class="dropzone-sub">Otomatis tersimpan ke folder Google Drive Anda saat laporan disimpan</div>
+            <div class="dropzone-sub">Gunakan tombol <strong>Potong</strong> pada foto untuk membuang taskbar atau bilah status HP</div>
             <input type="file" id="photoReplaceInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files, true)" />
             <input type="file" id="photoAppendInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files, false)" />
           </div>
@@ -700,8 +857,8 @@
           </div>
 
           <div class="field">
-            <label for="catatanSingkat">Catatan Singkat Tugas Hari Ini <span class="hint">(Tugas rutin maupun insidental)</span></label>
-            <input type="text" id="catatanSingkat" value="pemberhentian atas nama pegawai anjas dan verifikasi berkas" placeholder="Contoh: senam pagi bersama / pengecekan scanner ruang arsip" />
+            <label for="catatanSingkat">Catatan Singkat Tugas Hari Ini <span class="hint">(Singkatan dinas otomatis kapital)</span></label>
+            <input type="text" id="catatanSingkat" class="auto-cap-field" value="pemberhentian atas nama pegawai anjas dan verifikasi berkas" placeholder="Contoh: verifikasi berkas pppk pada siasn dan srikandi" />
           </div>
 
           <div class="chip-wrap">
@@ -720,33 +877,37 @@
 
           <div class="field">
             <label for="tanggalKegiatan">Tanggal Kegiatan</label>
-            <input type="date" id="tanggalKegiatan" onchange="syncPreview()" />
+            <input type="date" id="tanggalKegiatan" onchange="onTanggalChanged()" />
+            <div id="dateWarningBox" class="date-warning-box">
+              <div id="dateWarningText"></div>
+              <button type="button" class="btn-fix-date" onclick="snapToNearestWorkday()">Pindah ke Hari Kerja Terdekat</button>
+            </div>
           </div>
 
           <div class="field">
             <label for="judulResmi">Judul Kegiatan Resmi <span class="hint">(Dapat diedit manual)</span></label>
-            <input type="text" id="judulResmi" value="Pelaksanaan Verifikasi Administrasi Pemberhentian Pegawai pada Biro Organisasi dan Sumber Daya Manusia" oninput="syncPreview()" />
+            <input type="text" id="judulResmi" class="auto-cap-field" value="Pelaksanaan Verifikasi Administrasi Pemberhentian Pegawai pada Biro Organisasi dan Sumber Daya Manusia" oninput="syncPreview()" />
           </div>
 
           <div class="field">
             <label for="poin1">Poin 1 — Persiapan / Pelaksanaan Utama</label>
-            <textarea id="poin1" rows="2" oninput="syncPreview()">Melaksanakan pemeriksaan kelengkapan berkas serta verifikasi administrasi usulan pemberhentian pegawai sesuai ketentuan peraturan perundang-undangan kepegawaian yang berlaku.</textarea>
+            <textarea id="poin1" class="auto-cap-field" rows="2" oninput="syncPreview()">Melaksanakan pemeriksaan kelengkapan berkas serta verifikasi administrasi usulan pemberhentian pegawai sesuai ketentuan peraturan perundang-undangan kepegawaian yang berlaku.</textarea>
           </div>
 
           <div class="field">
             <label for="poin2">Poin 2 — Koordinasi / Tindak Lanjut Teknis</label>
-            <textarea id="poin2" rows="2" oninput="syncPreview()">Melakukan koordinasi teknis dengan tim kerja terkait guna memastikan kesesuaian data dan kelancaran proses administrasi pada sistem layanan kepegawaian.</textarea>
+            <textarea id="poin2" class="auto-cap-field" rows="2" oninput="syncPreview()">Melakukan koordinasi teknis dengan tim kerja terkait guna memastikan kesesuaian data dan kelancaran proses administrasi pada sistem layanan kepegawaian.</textarea>
           </div>
 
           <div class="field" style="margin-bottom: 0;">
             <label for="poin3">Poin 3 — Dokumentasi / Pelaporan Hasil</label>
-            <textarea id="poin3" rows="2" oninput="syncPreview()">Menyusun catatan hasil verifikasi serta mendokumentasikan bukti fisik dan visual kegiatan sebagai bahan pelaporan pelaksanaan tugas harian.</textarea>
+            <textarea id="poin3" class="auto-cap-field" rows="2" oninput="syncPreview()">Menyusun catatan hasil verifikasi serta mendokumentasikan bukti fisik dan visual kegiatan sebagai bahan pelaporan pelaksanaan tugas harian.</textarea>
           </div>
         </section>
 
         <section class="card">
           <div class="section-title">
-            <span>3. Identitas Pegawai &amp; Pejabat Mengetahui</span>
+            <span>3. Identitas Pegawai &amp; Pengaturan Format</span>
           </div>
 
           <div class="switch-row">
@@ -757,6 +918,10 @@
             <label class="switch-item">
               <input type="checkbox" id="chkCapWaktu" onchange="saveLocalPrefs(); renderPhotos();" />
               Sertakan Tanggal pada Keterangan Foto
+            </label>
+            <label class="switch-item">
+              <input type="checkbox" id="chkAutoCapitalize" checked onchange="saveLocalPrefs(); applyAutoCapitalizeAllFields();" />
+              Koreksi Singkatan Dinas Otomatis (PPPK, BKN, SIASN, SRIKANDI, TTE, dll.)
             </label>
           </div>
 
@@ -771,11 +936,11 @@
             </div>
             <div class="field">
               <label for="jabatanPegawai">Jabatan</label>
-              <input type="text" id="jabatanPegawai" oninput="syncPreview()" />
+              <input type="text" id="jabatanPegawai" class="auto-cap-field" oninput="syncPreview()" />
             </div>
             <div class="field">
               <label for="unitKerja">Unit Kerja</label>
-              <input type="text" id="unitKerja" oninput="syncPreview()" />
+              <input type="text" id="unitKerja" class="auto-cap-field" oninput="syncPreview()" />
             </div>
           </div>
 
@@ -786,7 +951,7 @@
             </div>
             <div class="field" style="margin-bottom: 0;">
               <label for="jabatanAtasan">Jabatan Pejabat Mengetahui</label>
-              <input type="text" id="jabatanAtasan" oninput="syncPreview()" />
+              <input type="text" id="jabatanAtasan" class="auto-cap-field" oninput="syncPreview()" />
             </div>
           </div>
         </section>
@@ -948,7 +1113,7 @@
             <thead>
               <tr>
                 <th style="width: 42px; text-align: center;">Pilih</th>
-                <th style="width: 185px;">Hari / Tanggal</th>
+                <th style="width: 195px;">Hari / Tanggal</th>
                 <th>Judul Kegiatan &amp; Ringkasan</th>
                 <th style="width: 110px;">Foto Drive</th>
                 <th style="width: 170px;">Aksi</th>
@@ -965,6 +1130,42 @@
     </main>
   </div>
 
+  <!-- MODAL PEMANGKAS FOTO BAWAAN (CROP TOOL) -->
+  <div id="cropModal" class="crop-modal-backdrop" onclick="if(event.target === this) closeCropModal()">
+    <div class="crop-modal-card">
+      <div class="crop-modal-header">
+        <h3>&#9986; Potong (Crop) Foto Dokumentasi</h3>
+        <span class="badge" id="cropDimLabel">0 &times; 0 px</span>
+      </div>
+
+      <div class="crop-tools-bar">
+        <div class="crop-preset-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="setCropAspect(null)">Rasio Bebas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setCropAspect(4/3)">4:3</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setCropAspect(16/9)">16:9</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setCropAspect(1)">1:1</button>
+        </div>
+        <div class="crop-preset-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="quickTrimTopBar()">Buang Atas 7%</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="quickTrimBottomBar()">Buang Bawah 8%</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetCropRect()">Reset Asli</button>
+        </div>
+      </div>
+
+      <div class="crop-stage">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+
+      <div class="crop-modal-footer">
+        <span class="hint">Tarik sudut/sisi kotak putih untuk menyesuaikan area potongan foto.</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline" onclick="closeCropModal()">Batal</button>
+          <button type="button" class="btn btn-ai" style="width: auto;" onclick="applyCropSelection()">&#10004; Terapkan Potongan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Selesai!</div>
 
   <script>
@@ -975,13 +1176,53 @@
     const PREFS_KEY = "kemensos_multiuser_prefs_v1";
     const GAS_URL_OVERRIDE_KEY = "kemensos_gas_url_override_v1";
 
+    // DAFTAR HARI LIBUR NASIONAL & CUTI BERSAMA INDONESIA 2026
+    const LIBUR_INDONESIA_2026 = {
+      "2026-01-01": "Tahun Baru 2026 Masehi (Libur Nasional)",
+      "2026-01-16": "Isra Mikraj Nabi Muhammad SAW (Libur Nasional)",
+      "2026-02-16": "Cuti Bersama Tahun Baru Imlek 2577 Kongzili",
+      "2026-02-17": "Tahun Baru Imlek 2577 Kongzili (Libur Nasional)",
+      "2026-03-18": "Cuti Bersama Hari Suci Nyepi (Tahun Baru Saka 1948)",
+      "2026-03-19": "Hari Suci Nyepi Tahun Baru Saka 1948 (Libur Nasional)",
+      "2026-03-20": "Cuti Bersama Idulfitri 1447 Hijriah",
+      "2026-03-21": "Hari Raya Idulfitri 1447 Hijriah (Libur Nasional)",
+      "2026-03-22": "Hari Raya Idulfitri 1447 Hijriah (Libur Nasional)",
+      "2026-03-23": "Cuti Bersama Idulfitri 1447 Hijriah",
+      "2026-03-24": "Cuti Bersama Idulfitri 1447 Hijriah",
+      "2026-04-03": "Wafat Yesus Kristus (Libur Nasional)",
+      "2026-04-05": "Kebangkitan Yesus Kristus / Paskah (Libur Nasional)",
+      "2026-05-01": "Hari Buruh Internasional (Libur Nasional)",
+      "2026-05-14": "Kenaikan Yesus Kristus (Libur Nasional)",
+      "2026-05-15": "Cuti Bersama Kenaikan Yesus Kristus",
+      "2026-05-27": "Hari Raya Iduladha 1447 Hijriah (Libur Nasional)",
+      "2026-05-28": "Cuti Bersama Hari Raya Iduladha 1447 Hijriah",
+      "2026-05-31": "Hari Raya Waisak 2570 BE (Libur Nasional)",
+      "2026-06-01": "Hari Lahir Pancasila (Libur Nasional)",
+      "2026-06-16": "1 Muharam Tahun Baru Islam 1448 Hijriah (Libur Nasional)",
+      "2026-08-17": "Proklamasi Kemerdekaan Republik Indonesia (Libur Nasional)",
+      "2026-08-25": "Maulid Nabi Muhammad SAW (Libur Nasional)",
+      "2026-12-24": "Cuti Bersama Kelahiran Yesus Kristus / Natal",
+      "2026-12-25": "Kelahiran Yesus Kristus / Hari Raya Natal (Libur Nasional)"
+    };
+
+    // DAFTAR SINGKATAN BAKU KEDINASAN & KEPEGAWAIAN
+    const SINGKATAN_BAKU_LIST = [
+      "PPPK", "ASN", "BKN", "SIASN", "SRIKANDI", "TTE", "SKP", "OSDM",
+      "NIP", "PNS", "CPNS", "RI", "SK", "SOP", "DMS", "SDM", "PDF",
+      "KTP", "KK", "NPWP", "BPJS", "SPPD", "SPT", "DIPA", "SAKIP",
+      "LAKIP", "LHKPN", "LHKASN", "HUKDIS", "KGB", "TMT", "SPMT",
+      "SPM", "SPP", "BAP", "BAST", "PKS", "SETJEN", "ITJEN", "DITJEN",
+      "PUSDATIN", "DTKS", "DTSEN", "PKH", "BPNT", "SIMPEGNAS", "WFO", "WFA"
+    ];
+    const SINGKATAN_REGEX = new RegExp(`\\b(${SINGKATAN_BAKU_LIST.join("|")})\\b`, "gi");
+
     let currentSession = null;
     let uploadedPhotos = [];
     let allSavedReports = [];
     let selectedReportIds = new Set();
 
     document.addEventListener("DOMContentLoaded", async () => {
-      const todayIso = new Date().toISOString().split("T")[0];
+      const todayIso = getLocalIsoDate(new Date());
       document.getElementById("tanggalKegiatan").value = todayIso;
       document.getElementById("filterMonthInput").value = todayIso.slice(0, 7);
       updateDefaultRecapLabel();
@@ -997,6 +1238,9 @@
 
       loadLocalPrefs();
       setupDragDrop();
+      setupAutoCapitalizeListeners();
+      setupCropCanvasEvents();
+      checkDateWarning();
 
       const savedSess = localStorage.getItem(SESSION_KEY);
       if (savedSess) {
@@ -1011,6 +1255,145 @@
       }
     });
 
+    function getLocalIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // ==================== KOREKSI KAPITALISASI SINGKATAN DINAS ====================
+    function normalizeDinasText(text) {
+      if (!text) return text;
+      const chk = document.getElementById("chkAutoCapitalize");
+      if (chk && !chk.checked) return text;
+
+      return String(text)
+        .replace(SINGKATAN_REGEX, (match) => match.toUpperCase())
+        .replace(/\bni\s+PPPK\b/gi, "NI PPPK")
+        .replace(/\bmou\b/gi, "MoU")
+        .replace(/\bmyasn\b/gi, "MyASN");
+    }
+
+    function setupAutoCapitalizeListeners() {
+      document.querySelectorAll(".auto-cap-field").forEach((el) => {
+        el.addEventListener("keyup", (e) => {
+          if ([" ", "Enter", ".", ",", ";", ":", ")", "/"].includes(e.key)) {
+            applyAutoCapPreserveCursor(el);
+          }
+        });
+        el.addEventListener("blur", () => {
+          el.value = normalizeDinasText(el.value);
+          syncPreview();
+        });
+      });
+    }
+
+    function applyAutoCapPreserveCursor(el) {
+      const chk = document.getElementById("chkAutoCapitalize");
+      if (chk && !chk.checked) return;
+
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const updated = normalizeDinasText(el.value);
+      if (updated !== el.value) {
+        el.value = updated;
+        if (typeof start === "number" && typeof end === "number") {
+          el.setSelectionRange(start, end);
+        }
+        syncPreview();
+      }
+    }
+
+    function applyAutoCapitalizeAllFields() {
+      document.querySelectorAll(".auto-cap-field").forEach((el) => {
+        el.value = normalizeDinasText(el.value);
+      });
+      uploadedPhotos.forEach((p) => {
+        if (p.caption) p.caption = normalizeDinasText(p.caption);
+      });
+      renderPhotos();
+      syncPreview();
+    }
+
+    // ==================== PERINGATAN TANGGAL MERAH & AKHIR PEKAN 2026 ====================
+    function getDateAlertInfo(dateStr) {
+      if (!dateStr) return null;
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return null;
+
+      const day = d.getDay(); // 0 = Minggu, 6 = Sabtu
+      const isWeekend = day === 0 || day === 6;
+      const dayName = day === 0 ? "Minggu" : day === 6 ? "Sabtu" : "";
+      const holidayName = LIBUR_INDONESIA_2026[dateStr] || null;
+
+      if (!isWeekend && !holidayName) return null;
+
+      if (holidayName && isWeekend) {
+        return {
+          type: "holiday",
+          badge: "Libur Nasional & Akhir Pekan",
+          message: `Tanggal yang dipilih jatuh pada hari ${dayName} sekaligus ${holidayName}. Pastikan kegiatan merupakan tugas kedinasan khusus/lembur sebelum membuat PDF.`
+        };
+      }
+      if (holidayName) {
+        return {
+          type: "holiday",
+          badge: "Tanggal Merah",
+          message: `Tanggal merah: ${holidayName}. Pastikan kegiatan merupakan tugas piket/lembur resmi sebelum menyimpan atau mengunduh PDF.`
+        };
+      }
+      return {
+        type: "weekend",
+        badge: `Akhir Pekan (${dayName})`,
+        message: `Tanggal yang dipilih jatuh pada hari ${dayName} (Akhir Pekan). Pastikan kegiatan merupakan tugas lembur atau kegiatan resmi akhir pekan.`
+      };
+    }
+
+    function checkDateWarning() {
+      const dateStr = document.getElementById("tanggalKegiatan").value;
+      const box = document.getElementById("dateWarningBox");
+      const textEl = document.getElementById("dateWarningText");
+      const info = getDateAlertInfo(dateStr);
+
+      if (!info) {
+        box.style.display = "none";
+        box.className = "date-warning-box";
+        return;
+      }
+
+      box.className = `date-warning-box ${info.type}`;
+      textEl.innerHTML = `<strong>&#9888; Perhatian:</strong> ${escapeHtml(info.message)}`;
+      box.style.display = "flex";
+    }
+
+    function onTanggalChanged() {
+      checkDateWarning();
+      renderPhotos();
+      syncPreview();
+    }
+
+    function snapToNearestWorkday() {
+      const dateStr = document.getElementById("tanggalKegiatan").value;
+      if (!dateStr) return;
+      const base = new Date(dateStr + "T00:00:00");
+      if (isNaN(base.getTime())) return;
+
+      for (let offset = 1; offset <= 14; offset++) {
+        for (const dir of [-1, 1]) {
+          const candidate = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset * dir);
+          const iso = getLocalIsoDate(candidate);
+          if (!getDateAlertInfo(iso)) {
+            document.getElementById("tanggalKegiatan").value = iso;
+            onTanggalChanged();
+            showToast(`Tanggal dipindahkan ke ${formatIndoDate(iso)}`);
+            return;
+          }
+        }
+      }
+    }
+
+    // ==================== API & AUTENTIKASI ====================
     function getActiveGasUrl() {
       const override = localStorage.getItem(GAS_URL_OVERRIDE_KEY);
       if (override && override.startsWith("https://")) return override.trim();
@@ -1043,7 +1426,6 @@
       return await response.json();
     }
 
-    // ==================== AUTENTIKASI WHITELIST ====================
     async function submitLogin(e) {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
@@ -1097,11 +1479,13 @@
       document.getElementById("activeUserBadge").textContent = p.nama;
       document.getElementById("namaPegawai").value = p.nama || "";
       document.getElementById("nipPegawai").value = p.nip || "-";
-      document.getElementById("jabatanPegawai").value = p.jabatan || "";
-      document.getElementById("unitKerja").value = p.unit || "Biro Organisasi dan Sumber Daya Manusia";
+      document.getElementById("jabatanPegawai").value = normalizeDinasText(p.jabatan || "");
+      document.getElementById("unitKerja").value = normalizeDinasText(p.unit || "Biro Organisasi dan Sumber Daya Manusia");
       document.getElementById("namaAtasan").value = p.namaAtasan || "";
-      document.getElementById("jabatanAtasan").value = p.jabatanAtasan || "";
+      document.getElementById("jabatanAtasan").value = normalizeDinasText(p.jabatanAtasan || "");
 
+      applyAutoCapitalizeAllFields();
+      checkDateWarning();
       syncPreview();
     }
 
@@ -1119,11 +1503,13 @@
     // ==================== CLOUD RIWAYAT & GOOGLE DRIVE PER USER ====================
     async function saveCurrentReportToCloud() {
       if (!currentSession) return;
-      const tanggal = document.getElementById("tanggalKegiatan").value || new Date().toISOString().split("T")[0];
-      const judul = document.getElementById("judulResmi").value.trim();
-      const poin1 = document.getElementById("poin1").value.trim();
-      const poin2 = document.getElementById("poin2").value.trim();
-      const poin3 = document.getElementById("poin3").value.trim();
+      applyAutoCapitalizeAllFields();
+
+      const tanggal = document.getElementById("tanggalKegiatan").value || getLocalIsoDate(new Date());
+      const judul = normalizeDinasText(document.getElementById("judulResmi").value.trim());
+      const poin1 = normalizeDinasText(document.getElementById("poin1").value.trim());
+      const poin2 = normalizeDinasText(document.getElementById("poin2").value.trim());
+      const poin3 = normalizeDinasText(document.getElementById("poin3").value.trim());
 
       if (!judul) {
         showToast("Judul kegiatan tidak boleh kosong.");
@@ -1146,7 +1532,7 @@
           poin3,
           photos: uploadedPhotos.map(p => ({
             base64: p.base64,
-            caption: p.caption,
+            caption: normalizeDinasText(p.caption),
             width: p.width,
             height: p.height
           }))
@@ -1200,7 +1586,7 @@
       if (mode === "weekly") {
         const now = new Date();
         const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
-        const cutoff = sevenDaysAgo.toISOString().split("T")[0];
+        const cutoff = getLocalIsoDate(sevenDaysAgo);
         return allSavedReports.filter(r => r.tanggal >= cutoff);
       }
       if (mode === "monthly") {
@@ -1262,15 +1648,22 @@
       tbody.innerHTML = filtered.map((rep) => {
         const checked = selectedReportIds.has(rep.id) ? "checked" : "";
         const photoTotal = Array.isArray(rep.photos) ? rep.photos.length : 0;
+        const alertInfo = getDateAlertInfo(rep.tanggal);
+        const alertBadgeHtml = alertInfo
+          ? `<div><span class="badge-date-alert">&#9888; ${escapeHtml(alertInfo.badge)}</span></div>`
+          : "";
         return `
           <tr>
             <td style="text-align: center;">
               <input type="checkbox" ${checked} onchange="toggleSingleReportSelection('${rep.id}', this.checked)" />
             </td>
-            <td><strong>${escapeHtml(formatIndoDate(rep.tanggal))}</strong></td>
             <td>
-              <div style="font-weight: 700; color: var(--secondary);">${escapeHtml(rep.judul)}</div>
-              <div class="hint" style="margin-top: 2px;">${escapeHtml((rep.poin1 || "").slice(0, 95))}...</div>
+              <strong>${escapeHtml(formatIndoDate(rep.tanggal))}</strong>
+              ${alertBadgeHtml}
+            </td>
+            <td>
+              <div style="font-weight: 700; color: var(--secondary);">${escapeHtml(normalizeDinasText(rep.judul))}</div>
+              <div class="hint" style="margin-top: 2px;">${escapeHtml(normalizeDinasText((rep.poin1 || "").slice(0, 95)))}...</div>
             </td>
             <td><span class="badge-photo-count">${photoTotal} Foto</span></td>
             <td>
@@ -1312,10 +1705,10 @@
 
       try {
         document.getElementById("tanggalKegiatan").value = rep.tanggal;
-        document.getElementById("judulResmi").value = rep.judul || "";
-        document.getElementById("poin1").value = rep.poin1 || "";
-        document.getElementById("poin2").value = rep.poin2 || "";
-        document.getElementById("poin3").value = rep.poin3 || "";
+        document.getElementById("judulResmi").value = normalizeDinasText(rep.judul || "");
+        document.getElementById("poin1").value = normalizeDinasText(rep.poin1 || "");
+        document.getElementById("poin2").value = normalizeDinasText(rep.poin2 || "");
+        document.getElementById("poin3").value = normalizeDinasText(rep.poin3 || "");
 
         uploadedPhotos = [];
         if (Array.isArray(rep.photos) && rep.photos.length > 0) {
@@ -1326,15 +1719,20 @@
             reportIds: [id]
           });
           const list = (photoRes.photosMap && photoRes.photosMap[id]) || [];
-          uploadedPhotos = list.map(p => ({
-            dataUrl: "data:image/jpeg;base64," + p.base64,
-            base64: p.base64,
-            width: p.width || 800,
-            height: p.height || 600,
-            caption: p.caption || ""
-          }));
+          uploadedPhotos = list.map(p => {
+            const dUrl = "data:image/jpeg;base64," + p.base64;
+            return {
+              originalDataUrl: dUrl,
+              dataUrl: dUrl,
+              base64: p.base64,
+              width: p.width || 800,
+              height: p.height || 600,
+              caption: normalizeDinasText(p.caption || "")
+            };
+          });
         }
 
+        checkDateWarning();
         renderPhotos();
         syncPreview();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1377,7 +1775,7 @@
       }
     }
 
-    // ==================== HELPER GAMBAR ====================
+    // ==================== UNGGAH, CROP & RENDER FOTO ====================
     function setupDragDrop() {
       const dz = document.getElementById("dropzone");
       dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
@@ -1390,7 +1788,7 @@
     }
 
     function useQuickNote(note) {
-      document.getElementById("catatanSingkat").value = note;
+      document.getElementById("catatanSingkat").value = normalizeDinasText(note);
       generateWithGemini();
     }
 
@@ -1410,7 +1808,7 @@
       let loadedCount = 0;
 
       selectedFiles.forEach((file) => {
-        processImageForPdf(file, 1000, 0.82, (photoObj) => {
+        processImageForPdf(file, 1000, 0.84, (photoObj) => {
           uploadedPhotos.push(photoObj);
           loadedCount++;
           if (loadedCount === selectedFiles.length) {
@@ -1442,6 +1840,20 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
+          // Simpan versi sumber beresolusi tinggi (maks 1600px) agar hasil crop tetap tajam
+          const origCanvas = document.createElement("canvas");
+          let ow = img.width;
+          let oh = img.height;
+          if (ow > 1600) {
+            oh = Math.round((oh * 1600) / ow);
+            ow = 1600;
+          }
+          origCanvas.width = ow;
+          origCanvas.height = oh;
+          origCanvas.getContext("2d").drawImage(img, 0, 0, ow, oh);
+          const originalDataUrl = origCanvas.toDataURL("image/jpeg", 0.92);
+
+          // Versi siap PDF (maks 1000px)
           const canvas = document.createElement("canvas");
           let w = img.width;
           let h = img.height;
@@ -1451,12 +1863,11 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
 
           const dataUrl = canvas.toDataURL("image/jpeg", quality);
           const base64 = dataUrl.split(",")[1];
-          callback({ dataUrl, base64, width: w, height: h, caption: "" });
+          callback({ originalDataUrl, dataUrl, base64, width: w, height: h, caption: "" });
         };
         img.src = e.target.result;
       };
@@ -1480,8 +1891,11 @@
       thumbGrid.innerHTML = uploadedPhotos.map((p, i) => `
         <div class="thumb-card">
           <img src="${p.dataUrl}" alt="Foto ${i + 1}" />
-          <button type="button" class="thumb-remove" onclick="removePhoto(${i})">Hapus</button>
-          <input type="text" class="thumb-caption-input" value="${escapeHtml(p.caption)}" placeholder="Keterangan foto ${i + 1}..." oninput="updateCaption(${i}, this.value)" />
+          <div class="thumb-actions">
+            <button type="button" class="thumb-btn crop-btn" onclick="openCropModal(${i})">&#9986; Potong</button>
+            <button type="button" class="thumb-btn" onclick="removePhoto(${i})">Hapus</button>
+          </div>
+          <input type="text" class="thumb-caption-input" value="${escapeHtml(p.caption)}" placeholder="Keterangan foto ${i + 1}..." oninput="updateCaption(${i}, this.value)" onblur="normalizeCaptionField(${i}, this)" />
         </div>
       `).join("");
 
@@ -1498,10 +1912,11 @@
         <div class="photo-grid-doc count-${count}">
           ${uploadedPhotos.map((p, i) => {
             const dateSuffix = showDateCap ? ` (${tglStr})` : "";
+            const capClean = normalizeDinasText(p.caption);
             return `
               <div class="doc-photo-box">
                 <img src="${p.dataUrl}" alt="Dokumentasi ${i + 1}" />
-                <div class="doc-photo-cap">Gambar ${i + 1}. ${escapeHtml(p.caption)}${escapeHtml(dateSuffix)}</div>
+                <div class="doc-photo-cap">Gambar ${i + 1}. ${escapeHtml(capClean)}${escapeHtml(dateSuffix)}</div>
               </div>
             `;
           }).join("")}
@@ -1516,8 +1931,15 @@
       const dateSuffix = showDateCap ? ` (${tglStr})` : "";
       const caps = document.querySelectorAll(".doc-photo-cap");
       if (caps[idx]) {
-        caps[idx].textContent = `Gambar ${idx + 1}. ${val}${dateSuffix}`;
+        caps[idx].textContent = `Gambar ${idx + 1}. ${normalizeDinasText(val)}${dateSuffix}`;
       }
+    }
+
+    function normalizeCaptionField(idx, inputEl) {
+      const normalized = normalizeDinasText(inputEl.value);
+      inputEl.value = normalized;
+      uploadedPhotos[idx].caption = normalized;
+      updateCaption(idx, normalized);
     }
 
     function removePhoto(idx) {
@@ -1526,10 +1948,295 @@
       renderPhotos();
     }
 
+    // ==================== PEMANGKAS FOTO BAWAAN (INTERACTIVE CROP) ====================
+    let cropPhotoIndex = -1;
+    let cropSourceImg = null;
+    let cropBox = { x: 0, y: 0, w: 0, h: 0 }; // dalam koordinat canvas
+    let cropAspectRatio = null;
+    let cropDragState = null;
+
+    function openCropModal(idx) {
+      const photo = uploadedPhotos[idx];
+      if (!photo) return;
+      cropPhotoIndex = idx;
+      cropAspectRatio = null;
+
+      const img = new Image();
+      img.onload = () => {
+        cropSourceImg = img;
+        const canvas = document.getElementById("cropCanvas");
+        const maxDisplayW = Math.min(700, window.innerWidth - 64);
+        const maxDisplayH = Math.round(window.innerHeight * 0.54);
+        const scale = Math.min(maxDisplayW / img.width, maxDisplayH / img.height, 1);
+
+        canvas.width = Math.max(120, Math.round(img.width * scale));
+        canvas.height = Math.max(120, Math.round(img.height * scale));
+
+        resetCropRect();
+        document.getElementById("cropModal").classList.add("open");
+      };
+      img.src = photo.originalDataUrl || photo.dataUrl;
+    }
+
+    function closeCropModal() {
+      document.getElementById("cropModal").classList.remove("open");
+      cropPhotoIndex = -1;
+      cropSourceImg = null;
+      cropDragState = null;
+    }
+
+    function resetCropRect() {
+      const canvas = document.getElementById("cropCanvas");
+      cropAspectRatio = null;
+      cropBox = { x: 0, y: 0, w: canvas.width, h: canvas.height };
+      drawCropCanvas();
+    }
+
+    function quickTrimTopBar() {
+      const canvas = document.getElementById("cropCanvas");
+      cropAspectRatio = null;
+      const trimH = Math.round(canvas.height * 0.07);
+      cropBox.y = Math.min(canvas.height - 30, cropBox.y + trimH);
+      cropBox.h = Math.max(30, canvas.height - cropBox.y - (canvas.height - (cropBox.y - trimH + cropBox.h)));
+      drawCropCanvas();
+    }
+
+    function quickTrimBottomBar() {
+      const canvas = document.getElementById("cropCanvas");
+      cropAspectRatio = null;
+      const trimH = Math.round(canvas.height * 0.08);
+      cropBox.h = Math.max(30, cropBox.h - trimH);
+      drawCropCanvas();
+    }
+
+    function setCropAspect(ratio) {
+      const canvas = document.getElementById("cropCanvas");
+      cropAspectRatio = ratio;
+      if (!ratio) {
+        drawCropCanvas();
+        return;
+      }
+      let newW = canvas.width * 0.9;
+      let newH = newW / ratio;
+      if (newH > canvas.height * 0.9) {
+        newH = canvas.height * 0.9;
+        newW = newH * ratio;
+      }
+      cropBox = {
+        x: Math.round((canvas.width - newW) / 2),
+        y: Math.round((canvas.height - newH) / 2),
+        w: Math.round(newW),
+        h: Math.round(newH)
+      };
+      drawCropCanvas();
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById("cropCanvas");
+      if (!canvas || !cropSourceImg) return;
+      const ctx = canvas.getContext("2d");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cropSourceImg, 0, 0, canvas.width, canvas.height);
+
+      // Gelapkan area di luar kotak crop
+      ctx.fillStyle = "rgba(15, 23, 42, 0.58)";
+      ctx.fillRect(0, 0, canvas.width, cropBox.y);
+      ctx.fillRect(0, cropBox.y + cropBox.h, canvas.width, canvas.height - (cropBox.y + cropBox.h));
+      ctx.fillRect(0, cropBox.y, cropBox.x, cropBox.h);
+      ctx.fillRect(cropBox.x + cropBox.w, cropBox.y, canvas.width - (cropBox.x + cropBox.w), cropBox.h);
+
+      // Bingkai kotak crop
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
+
+      // Garis bantu 3x3
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 2; i++) {
+        const gx = cropBox.x + (cropBox.w * i) / 3;
+        const gy = cropBox.y + (cropBox.h * i) / 3;
+        ctx.beginPath();
+        ctx.moveTo(gx, cropBox.y);
+        ctx.lineTo(gx, cropBox.y + cropBox.h);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cropBox.x, gy);
+        ctx.lineTo(cropBox.x + cropBox.w, gy);
+        ctx.stroke();
+      }
+
+      // 8 titik pegangan (handles)
+      const handles = getCropHandles();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#8b1e24";
+      ctx.lineWidth = 2;
+      handles.forEach((h) => {
+        ctx.fillRect(h.x - 5, h.y - 5, 10, 10);
+        ctx.strokeRect(h.x - 5, h.y - 5, 10, 10);
+      });
+
+      // Update label dimensi asli piksel
+      const scaleX = cropSourceImg.width / canvas.width;
+      const scaleY = cropSourceImg.height / canvas.height;
+      const realW = Math.round(cropBox.w * scaleX);
+      const realH = Math.round(cropBox.h * scaleY);
+      document.getElementById("cropDimLabel").textContent = `${realW} × ${realH} px`;
+    }
+
+    function getCropHandles() {
+      const { x, y, w, h } = cropBox;
+      return [
+        { name: "nw", x: x, y: y },
+        { name: "n",  x: x + w / 2, y: y },
+        { name: "ne", x: x + w, y: y },
+        { name: "e",  x: x + w, y: y + h / 2 },
+        { name: "se", x: x + w, y: y + h },
+        { name: "s",  x: x + w / 2, y: y + h },
+        { name: "sw", x: x, y: y + h },
+        { name: "w",  x: x, y: y + h / 2 }
+      ];
+    }
+
+    function getCanvasPointerPos(canvas, evt) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((evt.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((evt.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function setupCropCanvasEvents() {
+      const canvas = document.getElementById("cropCanvas");
+      if (!canvas) return;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!cropSourceImg) return;
+        const pos = getCanvasPointerPos(canvas, e);
+        const handles = getCropHandles();
+        const hitHandle = handles.find(h => Math.hypot(pos.x - h.x, pos.y - h.y) <= 14);
+
+        if (hitHandle) {
+          cropDragState = { mode: hitHandle.name, startX: pos.x, startY: pos.y, orig: { ...cropBox } };
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+
+        if (
+          pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w &&
+          pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h
+        ) {
+          cropDragState = { mode: "move", startX: pos.x, startY: pos.y, orig: { ...cropBox } };
+          canvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!cropSourceImg) return;
+        const pos = getCanvasPointerPos(canvas, e);
+
+        if (!cropDragState) {
+          const hit = getCropHandles().find(h => Math.hypot(pos.x - h.x, pos.y - h.y) <= 14);
+          if (hit) {
+            const cursors = { nw: "nwse-resize", se: "nwse-resize", ne: "nesw-resize", sw: "nesw-resize", n: "ns-resize", s: "ns-resize", e: "ew-resize", w: "ew-resize" };
+            canvas.style.cursor = cursors[hit.name] || "pointer";
+          } else if (
+            pos.x >= cropBox.x && pos.x <= cropBox.x + cropBox.w &&
+            pos.y >= cropBox.y && pos.y <= cropBox.y + cropBox.h
+          ) {
+            canvas.style.cursor = "move";
+          } else {
+            canvas.style.cursor = "crosshair";
+          }
+          return;
+        }
+
+        const dx = pos.x - cropDragState.startX;
+        const dy = pos.y - cropDragState.startY;
+        const o = cropDragState.orig;
+        const minSize = 28;
+
+        if (cropDragState.mode === "move") {
+          cropBox.x = Math.max(0, Math.min(canvas.width - o.w, o.x + dx));
+          cropBox.y = Math.max(0, Math.min(canvas.height - o.h, o.y + dy));
+          drawCropCanvas();
+          return;
+        }
+
+        let left = o.x;
+        let top = o.y;
+        let right = o.x + o.w;
+        let bottom = o.y + o.h;
+
+        if (cropDragState.mode.includes("w")) left = Math.max(0, Math.min(right - minSize, o.x + dx));
+        if (cropDragState.mode.includes("e")) right = Math.min(canvas.width, Math.max(left + minSize, o.x + o.w + dx));
+        if (cropDragState.mode.includes("n")) top = Math.max(0, Math.min(bottom - minSize, o.y + dy));
+        if (cropDragState.mode.includes("s")) bottom = Math.min(canvas.height, Math.max(top + minSize, o.y + o.h + dy));
+
+        let newW = right - left;
+        let newH = bottom - top;
+
+        if (cropAspectRatio) {
+          newH = newW / cropAspectRatio;
+          if (top + newH > canvas.height) {
+            newH = canvas.height - top;
+            newW = newH * cropAspectRatio;
+          }
+        }
+
+        cropBox = { x: left, y: top, w: newW, h: newH };
+        drawCropCanvas();
+      });
+
+      const endDrag = () => { cropDragState = null; };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+    }
+
+    function applyCropSelection() {
+      if (cropPhotoIndex < 0 || !cropSourceImg) return;
+      const canvas = document.getElementById("cropCanvas");
+      const scaleX = cropSourceImg.width / canvas.width;
+      const scaleY = cropSourceImg.height / canvas.height;
+
+      const sx = Math.max(0, Math.round(cropBox.x * scaleX));
+      const sy = Math.max(0, Math.round(cropBox.y * scaleY));
+      const sw = Math.max(10, Math.round(cropBox.w * scaleX));
+      const sh = Math.max(10, Math.round(cropBox.h * scaleY));
+
+      let outW = sw;
+      let outH = sh;
+      if (outW > 1000) {
+        outH = Math.round((outH * 1000) / outW);
+        outW = 1000;
+      }
+
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      outCanvas.getContext("2d").drawImage(cropSourceImg, sx, sy, sw, sh, 0, 0, outW, outH);
+
+      const newDataUrl = outCanvas.toDataURL("image/jpeg", 0.85);
+      const newBase64 = newDataUrl.split(",")[1];
+
+      const target = uploadedPhotos[cropPhotoIndex];
+      target.dataUrl = newDataUrl;
+      target.base64 = newBase64;
+      target.width = outW;
+      target.height = outH;
+
+      closeCropModal();
+      renderPhotos();
+      showToast("Foto berhasil dipotong!");
+    }
+
     // ==================== GEMINI AI PENYUSUN 3 POIN ====================
     async function generateWithGemini() {
       const localApiKey = document.getElementById("geminiApiKey").value.trim();
-      const catatan = document.getElementById("catatanSingkat").value.trim();
+      const catatan = normalizeDinasText(document.getElementById("catatanSingkat").value.trim());
+      document.getElementById("catatanSingkat").value = catatan;
       const photoCount = uploadedPhotos.length;
 
       if (!catatan && photoCount === 0) {
@@ -1568,7 +2275,7 @@ Tugas Anda: Berdasarkan ${photoCount} foto dokumentasi yang dilampirkan dan/atau
 
 Aturan ketat:
 1. JANGAN mencantumkan angka volume, satuan berkas/dokumen, atau kalimat capaian SKP e-Kinerja BKN.
-2. Gunakan bahasa Indonesia baku, formal, ringkas, dan sesuai tata naskah dinas instansi pemerintah.
+2. Gunakan bahasa Indonesia baku, formal, ringkas, dan tuliskan singkatan dinas (PPPK, ASN, BKN, SIASN, SRIKANDI, TTE, SKP, OSDM, NIP, SOP, DMS) dengan huruf kapital.
 3. Kembalikan JSON dengan struktur persis berikut:
 {
   "judul": "Judul kegiatan formal diawali huruf kapital per kata utama",
@@ -1617,14 +2324,14 @@ Aturan ketat:
     }
 
     function applyParsedAiResult(parsed) {
-      if (parsed.judul) document.getElementById("judulResmi").value = parsed.judul;
-      if (parsed.poin1) document.getElementById("poin1").value = parsed.poin1;
-      if (parsed.poin2) document.getElementById("poin2").value = parsed.poin2;
-      if (parsed.poin3) document.getElementById("poin3").value = parsed.poin3;
+      if (parsed.judul) document.getElementById("judulResmi").value = normalizeDinasText(parsed.judul);
+      if (parsed.poin1) document.getElementById("poin1").value = normalizeDinasText(parsed.poin1);
+      if (parsed.poin2) document.getElementById("poin2").value = normalizeDinasText(parsed.poin2);
+      if (parsed.poin3) document.getElementById("poin3").value = normalizeDinasText(parsed.poin3);
 
       if (Array.isArray(parsed.captions)) {
         uploadedPhotos.forEach((photo, idx) => {
-          if (parsed.captions[idx]) photo.caption = parsed.captions[idx];
+          if (parsed.captions[idx]) photo.caption = normalizeDinasText(parsed.captions[idx]);
         });
       }
       renderPhotos();
@@ -1632,15 +2339,15 @@ Aturan ketat:
     }
 
     function applyFallbackSmartText(catatan) {
-      const clean = (catatan || "pelaksanaan layanan operasional kepegawaian").trim();
+      const clean = normalizeDinasText((catatan || "pelaksanaan layanan operasional kepegawaian").trim());
       const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
-      document.getElementById("judulResmi").value = `Pelaksanaan Tugas Operasional: ${capitalized}`;
-      document.getElementById("poin1").value = `Melaksanakan kegiatan ${clean.toLowerCase()} sesuai arahan pimpinan dan standar prosedur operasional yang berlaku di lingkungan unit kerja.`;
-      document.getElementById("poin2").value = `Melakukan koordinasi teknis dengan tim kerja terkait guna memastikan ketertiban administrasi dan kelancaran pelaksanaan tugas.`;
-      document.getElementById("poin3").value = `Menyusun catatan hasil pelaksanaan kegiatan serta mendokumentasikan bukti pendukung sebagai bahan pelaporan harian pegawai.`;
+      document.getElementById("judulResmi").value = normalizeDinasText(`Pelaksanaan Tugas Operasional: ${capitalized}`);
+      document.getElementById("poin1").value = normalizeDinasText(`Melaksanakan kegiatan ${clean} sesuai arahan pimpinan dan standar prosedur operasional yang berlaku di lingkungan unit kerja.`);
+      document.getElementById("poin2").value = normalizeDinasText(`Melakukan koordinasi teknis dengan tim kerja terkait guna memastikan ketertiban administrasi dan kelancaran pelaksanaan tugas.`);
+      document.getElementById("poin3").value = normalizeDinasText(`Menyusun catatan hasil pelaksanaan kegiatan serta mendokumentasikan bukti pendukung sebagai bahan pelaporan harian pegawai.`);
 
       uploadedPhotos.forEach((p, i) => {
-        p.caption = `Dokumentasi ke-${i + 1} pelaksanaan ${clean.toLowerCase()}`;
+        p.caption = normalizeDinasText(`Dokumentasi ke-${i + 1} pelaksanaan ${clean}`);
       });
       renderPhotos();
       syncPreview();
@@ -1649,17 +2356,17 @@ Aturan ketat:
     function syncPreview() {
       const nama = document.getElementById("namaPegawai").value.trim() || "-";
       const nip = document.getElementById("nipPegawai").value.trim() || "-";
-      const jabatan = document.getElementById("jabatanPegawai").value.trim() || "-";
-      const unit = document.getElementById("unitKerja").value.trim() || "Biro Organisasi dan Sumber Daya Manusia";
+      const jabatan = normalizeDinasText(document.getElementById("jabatanPegawai").value.trim()) || "-";
+      const unit = normalizeDinasText(document.getElementById("unitKerja").value.trim()) || "Biro Organisasi dan Sumber Daya Manusia";
       const tglRaw = document.getElementById("tanggalKegiatan").value;
-      const judul = document.getElementById("judulResmi").value.trim() || "-";
-      const p1 = document.getElementById("poin1").value.trim() || "-";
-      const p2 = document.getElementById("poin2").value.trim() || "-";
-      const p3 = document.getElementById("poin3").value.trim() || "-";
+      const judul = normalizeDinasText(document.getElementById("judulResmi").value.trim()) || "-";
+      const p1 = normalizeDinasText(document.getElementById("poin1").value.trim()) || "-";
+      const p2 = normalizeDinasText(document.getElementById("poin2").value.trim()) || "-";
+      const p3 = normalizeDinasText(document.getElementById("poin3").value.trim()) || "-";
 
       const showMengetahui = document.getElementById("chkMengetahui").checked;
       const namaAtasan = document.getElementById("namaAtasan").value.trim() || "-";
-      const jabatanAtasan = document.getElementById("jabatanAtasan").value.trim() || "-";
+      const jabatanAtasan = normalizeDinasText(document.getElementById("jabatanAtasan").value.trim()) || "-";
 
       document.getElementById("prevKopUnit").textContent = unit.toUpperCase();
       document.getElementById("prevNama").textContent = nama;
@@ -1698,9 +2405,9 @@ Aturan ketat:
     const PDF_MARGIN_L = 20;
     const PDF_MARGIN_R = 20;
     const PDF_MARGIN_T = 18;
-    const PDF_MARGIN_B = 20;
+    const PDF_MARGIN_B = 22;
     const PDF_CONTENT_W = 210 - PDF_MARGIN_L - PDF_MARGIN_R; // 170 mm
-    const PDF_MAX_Y = 297 - PDF_MARGIN_B; // 277 mm
+    const PDF_MAX_Y = 297 - PDF_MARGIN_B; // 275 mm
 
     function ensurePdfSpace(doc, y, neededHeight) {
       if (y + neededHeight > PDF_MAX_Y) {
@@ -1708,6 +2415,19 @@ Aturan ketat:
         return PDF_MARGIN_T;
       }
       return y;
+    }
+
+    function addPdfPageNumbers(doc) {
+      const totalPages = doc.getNumberOfPages();
+      if (totalPages <= 1) return;
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont("times", "italic");
+        doc.setFontSize(9);
+        doc.setTextColor(90, 90, 90);
+        doc.text(`Halaman ${i} dari ${totalPages}`, 210 - PDF_MARGIN_R, 297 - 10, { align: "right" });
+      }
+      doc.setTextColor(0, 0, 0);
     }
 
     function drawKopSuratPdf(doc, unit, startY) {
@@ -1737,7 +2457,6 @@ Aturan ketat:
       doc.text("http://www.kemsos.go.id", 105, y, { align: "center" });
       y += 3.5;
 
-      // Garis ganda kop surat resmi
       doc.setDrawColor(0, 0, 0);
       doc.setLineWidth(0.8);
       doc.line(PDF_MARGIN_L, y, 210 - PDF_MARGIN_R, y);
@@ -1799,7 +2518,8 @@ Aturan ketat:
         }
 
         const dateSuffix = showDateCap ? ` (${tglIndo})` : "";
-        const capText = `Gambar ${idx + 1}. ${photo.caption || "Dokumentasi kegiatan"}${dateSuffix}`;
+        const cleanCap = normalizeDinasText(photo.caption || "Dokumentasi kegiatan");
+        const capText = `Gambar ${idx + 1}. ${cleanCap}${dateSuffix}`;
         doc.setFont("times", "italic");
         doc.setFontSize(9.5);
         const capLines = doc.splitTextToSize(capText, innerW);
@@ -1830,15 +2550,13 @@ Aturan ketat:
         return y + m.totalBoxH + 4;
       }
 
-      // 2, 3, atau 4 foto dalam grid 2 kolom
       const gap = 6;
-      const colW = (PDF_CONTENT_W - gap) / 2; // 82 mm
+      const colW = (PDF_CONTENT_W - gap) / 2;
       const maxImgH = 56;
 
       for (let i = 0; i < count; i += 2) {
         const isSingleLast = (i + 1 === count);
         if (isSingleLast) {
-          // Foto ke-3 diposisikan di tengah
           const boxX = PDF_MARGIN_L + (PDF_CONTENT_W - colW) / 2;
           const m = drawPhotoCard(photos[i], i, boxX, colW, maxImgH);
           y = ensurePdfSpace(doc, y, m.totalBoxH + 4);
@@ -1927,25 +2645,27 @@ Aturan ketat:
         return;
       }
 
+      applyAutoCapitalizeAllFields();
+
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
       const nama = document.getElementById("namaPegawai").value.trim() || "-";
       const nip = document.getElementById("nipPegawai").value.trim() || "-";
-      const jabatan = document.getElementById("jabatanPegawai").value.trim() || "-";
-      const unit = document.getElementById("unitKerja").value.trim() || "Biro Organisasi dan Sumber Daya Manusia";
+      const jabatan = normalizeDinasText(document.getElementById("jabatanPegawai").value.trim()) || "-";
+      const unit = normalizeDinasText(document.getElementById("unitKerja").value.trim()) || "Biro Organisasi dan Sumber Daya Manusia";
       const tglRaw = document.getElementById("tanggalKegiatan").value;
-      const judul = document.getElementById("judulResmi").value.trim() || "-";
+      const judul = normalizeDinasText(document.getElementById("judulResmi").value.trim()) || "-";
       const poinList = [
-        document.getElementById("poin1").value.trim(),
-        document.getElementById("poin2").value.trim(),
-        document.getElementById("poin3").value.trim()
+        normalizeDinasText(document.getElementById("poin1").value.trim()),
+        normalizeDinasText(document.getElementById("poin2").value.trim()),
+        normalizeDinasText(document.getElementById("poin3").value.trim())
       ].filter(Boolean);
 
       const showMengetahui = document.getElementById("chkMengetahui").checked;
       const showDateCap = document.getElementById("chkCapWaktu").checked;
       const namaAtasan = document.getElementById("namaAtasan").value.trim() || "-";
-      const jabatanAtasan = document.getElementById("jabatanAtasan").value.trim() || "-";
+      const jabatanAtasan = normalizeDinasText(document.getElementById("jabatanAtasan").value.trim()) || "-";
       const tglIndo = formatIndoDate(tglRaw);
       const tglOnly = formatIndoDateOnly(tglRaw);
 
@@ -1971,7 +2691,7 @@ Aturan ketat:
       y += 6.2;
 
       const textX = PDF_MARGIN_L + 7;
-      const textMaxW = PDF_CONTENT_W - 7; // 163 mm
+      const textMaxW = PDF_CONTENT_W - 7;
 
       poinList.forEach((teks, idx) => {
         doc.setFont("times", "normal");
@@ -2012,6 +2732,7 @@ Aturan ketat:
         nip
       }, y + 4);
 
+      addPdfPageNumbers(doc);
       doc.save(`Laporan_Singkat_Harian_${tglRaw || "Kemensos"}.pdf`);
       showToast("File PDF harian (.pdf) berhasil diunduh!");
     }
@@ -2061,15 +2782,15 @@ Aturan ketat:
 
         const nama = document.getElementById("namaPegawai").value.trim() || "-";
         const nip = document.getElementById("nipPegawai").value.trim() || "-";
-        const jabatan = document.getElementById("jabatanPegawai").value.trim() || "-";
-        const unit = document.getElementById("unitKerja").value.trim() || "Biro Organisasi dan Sumber Daya Manusia";
+        const jabatan = normalizeDinasText(document.getElementById("jabatanPegawai").value.trim()) || "-";
+        const unit = normalizeDinasText(document.getElementById("unitKerja").value.trim()) || "Biro Organisasi dan Sumber Daya Manusia";
         const recapType = document.getElementById("recapType").value;
         const recapPeriod = document.getElementById("recapPeriodLabel").value.trim() || "Periode Berjalan";
         const showDateCap = document.getElementById("chkCapWaktu").checked;
 
         const showMengetahui = document.getElementById("chkMengetahui").checked;
         const namaAtasan = document.getElementById("namaAtasan").value.trim() || "-";
-        const jabatanAtasan = document.getElementById("jabatanAtasan").value.trim() || "-";
+        const jabatanAtasan = normalizeDinasText(document.getElementById("jabatanAtasan").value.trim()) || "-";
 
         const lastReportDate = chosenReports[chosenReports.length - 1].tanggal;
         const tglOnly = formatIndoDateOnly(lastReportDate);
@@ -2102,11 +2823,14 @@ Aturan ketat:
 
         chosenReports.forEach((rep, index) => {
           const tglIndo = formatIndoDate(rep.tanggal);
-          const poinArr = [rep.poin1, rep.poin2, rep.poin3].filter(Boolean);
+          const cleanJudul = normalizeDinasText(rep.judul || "-");
+          const poinArr = [rep.poin1, rep.poin2, rep.poin3]
+            .filter(Boolean)
+            .map(p => normalizeDinasText(p));
 
           doc.setFont("times", "bold");
           doc.setFontSize(11);
-          const titleLines = doc.splitTextToSize(rep.judul || "-", PDF_CONTENT_W - 6);
+          const titleLines = doc.splitTextToSize(cleanJudul, PDF_CONTENT_W - 6);
           const headerBlockH = 5.5 + titleLines.length * 5.2 + 3;
           y = ensurePdfSpace(doc, y, headerBlockH + 10);
 
@@ -2155,6 +2879,7 @@ Aturan ketat:
           nip
         }, y + 4);
 
+        addPdfPageNumbers(doc);
         const safePeriod = recapPeriod.replace(/[^a-zA-Z0-9_-]+/g, "_");
         doc.save(`Rekap_Laporan_${recapType}_${safePeriod}.pdf`);
         showToast(`Rekap ${chosenReports.length} laporan berhasil diunduh (.pdf)!`);
@@ -2168,6 +2893,7 @@ Aturan ketat:
     }
 
     function copyReportText() {
+      applyAutoCapitalizeAllFields();
       const nama = document.getElementById("prevNama").textContent;
       const nip = document.getElementById("prevNip").textContent;
       const tgl = document.getElementById("prevTanggal").textContent;
@@ -2197,7 +2923,8 @@ Aturan ketat:
       const data = {
         apiKey: document.getElementById("geminiApiKey").value,
         showMengetahui: document.getElementById("chkMengetahui").checked,
-        showCapWaktu: document.getElementById("chkCapWaktu").checked
+        showCapWaktu: document.getElementById("chkCapWaktu").checked,
+        autoCapitalize: document.getElementById("chkAutoCapitalize").checked
       };
       localStorage.setItem(PREFS_KEY, JSON.stringify(data));
     }
@@ -2209,6 +2936,7 @@ Aturan ketat:
         if (saved.apiKey) document.getElementById("geminiApiKey").value = saved.apiKey;
         if (typeof saved.showMengetahui === "boolean") document.getElementById("chkMengetahui").checked = saved.showMengetahui;
         if (typeof saved.showCapWaktu === "boolean") document.getElementById("chkCapWaktu").checked = saved.showCapWaktu;
+        if (typeof saved.autoCapitalize === "boolean") document.getElementById("chkAutoCapitalize").checked = saved.autoCapitalize;
       } catch {}
     }
 
